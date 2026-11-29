@@ -53,7 +53,7 @@ int main(void)
 
     for (i = 0; i < n; i++) {
         p[i].pid = i + 1;
-        printf("Process %d (burst time priority): ", p[i].pid);
+        printf("Process %d (burst time <space> priority): ", p[i].pid);
         if (scanf("%d %d", &p[i].burst, &p[i].priority) != 2 ||
             p[i].burst < 1) {
             fprintf(stderr, "Invalid input.\n");

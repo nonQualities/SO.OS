@@ -1,5 +1,6 @@
 /*
- * Experiment 5(b): Round Robin (RR) Preemptive CPU Scheduling
+ *                  EXPERIMENT: ROUND-ROBIN
+ *                  
  * What it does: Simulates time-shared Round Robin scheduling for n processes
  *               (arriving at t = 0) given a fixed time quantum, outputting a
  *               Gantt chart trace and waiting/turnaround statistics.
@@ -29,30 +30,27 @@ struct process {
 int main(void)
 {
     struct process p[MAX_PROCESSES];
-    int n, quantum, i;
-    int time = 0, completed = 0;
+    int n;
+    int quantum;
+    int i;
+    int time = 0;
+    int completed = 0;
     int total_wait = 0;
     int total_turnaround = 0;
 
     printf("Round Robin scheduling\nEnter number of processes: ");
-    if (scanf("%d", &n) != 1 || n < 1 || n > MAX_PROCESSES) {
-        fprintf(stderr, "Enter a number between 1 and %d.\n", MAX_PROCESSES);
-        return 1;
-    }
+    if (scanf("%d", &n) != 1 || n < 1 || n > MAX_PROCESSES) goto SCAN_ERR; //error handing for scanf
 
     printf("Enter time quantum: ");
-    if (scanf("%d", &quantum) != 1 || quantum < 1) {
-        fprintf(stderr, "Time quantum must be a positive number.\n");
-        return 1;
-    }
+    if (scanf("%d", &quantum) != 1 || quantum < 1) goto SCAN_ERR;
 
-    for (i = 0; i < n; i++) {
+    for (i = 0; i < n; i++)
+    {
         p[i].pid = i + 1;
+        
         printf("Burst time of process %d: ", p[i].pid);
-        if (scanf("%d", &p[i].burst) != 1 || p[i].burst < 1) {
-            fprintf(stderr, "Burst time must be a positive number.\n");
-            return 1;
-        }
+        if (scanf("%d", &p[i].burst) != 1 || p[i].burst < 1) goto SCAN_ERR;
+        
         p[i].remaining = p[i].burst;
         p[i].wait = 0;
         p[i].turnaround = 0;
@@ -60,8 +58,11 @@ int main(void)
 
     /* Circular ready-queue simulation until all n processes finish. */
     printf("\nGantt chart:\n");
+    
     while (completed < n) {
-        for (i = 0; i < n; i++) {
+        
+        for (i = 0; i < n; i++)
+        {
             int slice;
 
             if (p[i].remaining == 0)
@@ -86,9 +87,11 @@ int main(void)
     }
 
     printf("\nPID  Burst  Wait  Turnaround\n");
-    for (i = 0; i < n; i++)
-        printf("%3d  %5d  %4d  %10d\n",
-               p[i].pid, p[i].burst, p[i].wait, p[i].turnaround);
+
+    
+    for (i = 0; i < n; i++){
+        printf("%3d  %5d  %4d  %10d\n", p[i].pid, p[i].burst, p[i].wait, p[i].turnaround);
+    }
 
     printf("\nTotal waiting time    : %d\n", total_wait);
     printf("Average waiting time  : %.2f\n", (double)total_wait / n);
@@ -96,4 +99,13 @@ int main(void)
     printf("Average turnaround    : %.2f\n", (double)total_turnaround / n);
 
     return 0;
+
+    
+SCAN_ERR:{
+    perror("Invalid Input");
+    return 1;
 }
+
+    
+}
+

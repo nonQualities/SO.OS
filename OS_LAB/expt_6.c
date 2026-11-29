@@ -56,7 +56,7 @@ int main(void)
 
     /* Interactive dispatcher checking buffer preconditions before invocation. */
     while (1) {
-        printf("\n1. Produce\n2. Consume\n3. Exit\nChoice: ");
+        printf("\n 1. Produce\n 2. Consume\n 3. Exit\n Choice: ");
         if (scanf("%d", &choice) != 1)
             break;
 
@@ -76,9 +76,13 @@ int main(void)
         case 3:
             return 0;
         default:
-            printf("Invalid choice.\n");
+            return 1;
         }
     }
-
-    return 0;
 }
+    
+    
+
+
+
+

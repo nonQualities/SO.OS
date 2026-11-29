@@ -1,5 +1,6 @@
 /*
- * Experiment 5(c): First-Come, First-Served (FCFS) CPU Scheduling
+ *                           FCFS: CODE
+ *      
  * What it does: Schedules n processes strictly in order of arrival (assumed
  *               t = 0 in input order) and calculates waiting and turnaround
  *               times along with their averages.
