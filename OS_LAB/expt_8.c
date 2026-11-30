@@ -17,7 +17,7 @@ int main() {
     int alloc[n][m]; //alloacted
     int max[n][m]; // maximum available resources
     int need[n][m]; //kimaaan lageee
-    int avail[m]; // kiman baki rol
+    int avail[m]; // kiman baki rol\
     int finish[n]; // ses keta hol
     int safe[n]; // kun keta process safe hoii
 
